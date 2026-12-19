@@ -1,0 +1,6 @@
+{% load static %}
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}سامانه عملیات NOC{% endblock %}</title><link rel="stylesheet" href="{% static 'core/app.css' %}"></head>
+<body><header class="top"><div class="brand">NOC <span> | سامانه مدیریت عملیات</span></div><div class="top-right">{% if user.is_authenticated %}<span>{{ user.get_full_name|default:user.username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout">خروج</button></form>{% endif %}</div></header>
+{% if user.is_authenticated %}<aside class="sidebar"><div class="side-title">منوی اصلی</div><a href="{% url 'dashboard' %}">⌂　صفحه اصلی</a><a href="{% url 'handovers' %}">⇄　تحویل شیفت</a><a href="{% url 'schedule' %}">▦　برنامه شیفت</a><a href="{% url 'performance' %}">⌁　ارزیابی عملکرد</a><a href="{% url 'operators' %}">♙　اپراتورها</a><a href="{% url 'contacts' %}">☎　دفترچه تلفن</a><a href="/admin/">⚙　مدیریت سیستم</a></aside>{% endif %}
+<main class="{% if user.is_authenticated %}content{% else %}login-content{% endif %}">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>سامانه مدیریت عملیات NOC</footer></body></html>

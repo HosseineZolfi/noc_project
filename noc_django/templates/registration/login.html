@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}ورود به سامانه{% endblock %}{% block content %}<section class="login-card"><h2>ورود به سامانه NOC</h2><p class="muted">برای ادامه، اطلاعات حساب کاربری را وارد کنید.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary wide">ورود</button></form></section>{% endblock %}
